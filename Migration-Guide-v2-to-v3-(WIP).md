@@ -19,13 +19,7 @@ a work in progress of a community created migration guide from v2 to v3
         'p455w0rD'
      ); 
 **NEEDS PEER REVIEW:**
-typically you would create the $db object once in your app, perhaps in the index.php file, and then it becomes a global php var. then you pass the $db var into your functions as an argument.
-     $f3->route('GET /beer/@count', 
-                 function($f3, $db) 
-                 {
-                    // do db queries here
-                 }
-                );
+typically you would create the $db object once in your app's controller, and then it becomes a protected  php var. Then in your app's class method called by your route, you access the $db var through the app class extended from the controller class. See the app folder in the CMS demo example code download https://github.com/bcosca/fatfree/blob/archive/f3-3.0.1.cms.demo.zip
 
 # ORM Changes
 V2 used a concept named Axons. in V3, Axons have been dropped and renamed the Data Mapper Object.
