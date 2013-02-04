@@ -18,7 +18,14 @@ a work in progress of a community created migration guide from v2 to v3
         'admin',
         'p455w0rD'
      ); 
-
+**NEEDS PEER REVIEW:**
+typically you would create the $db object once in your app, perhaps in the index.php file, and then it becomes a global php var. then you pass the $db var into your functions as an argument.
+     $f3->route('GET /beer/@count', 
+                 function($f3, $db) 
+                 {
+                    // do db queries here
+                 }
+                );
 
 # ORM Changes
 V2 used a concept named Axons. in V3, Axons have been dropped and renamed the Data Mapper Object.
@@ -34,4 +41,3 @@ V2 used a concept named Axons. in V3, Axons have been dropped and renamed the Da
         // $db is your db engine connection object, 'users' is your table name
     $user->load(array('userID=?','tarzan'));
         // load a record where field 'userID' = 'tarzan'
-
