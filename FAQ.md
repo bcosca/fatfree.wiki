@@ -1,18 +1,22 @@
 ## Where can I get more help?
 
 * Download the CMS sample https://github.com/bcosca/fatfree/blob/archive/f3-3.0.1.cms.demo.zip
-* Looking for more usage examples? Take a look on the [Framework Unit Tests](https://github.com/bcosca/fatfree/tree/dev/app). There you'll find a sample of the most build-in features.
+* Looking for more usage examples? Take a look at the [Framework Unit Tests](https://github.com/bcosca/fatfree/tree/dev/app). There you'll find lots of code samples of the built-in features.
 * Join us at #fatfree on freenode IRC network. [Use Webchat now!](http://webchat.freenode.net/?channels=fatfree)
-* Google Groups [f3-framework](https://groups.google.com/forum/#!forum/f3-framework)
-* Stack Overflow [fat-free-framework](http://stackoverflow.com/questions/tagged/fat-free-framework)
+* We have an active community in Google Groups [f3-framework](https://groups.google.com/forum/#!forum/f3-framework)
+* Post questions in Stack Overflow [fat-free-framework](http://stackoverflow.com/questions/tagged/fat-free-framework) if that's your preference.
 
 ## Should I use the static calling convention (F3::xxx) or call an instance of F3 (like $f3->xxx)?
 
 Static method calling convention has been deprecated. It will be dropped in the next major version.
 
-## Can i run F3 in a sub-directory?
+## Should I use the static calling convention (F3::xxx) or call an instance of F3 (like $f3->xxx)?
 
-Well, best practise is to run F3 on an own [virtual host](https://github.com/bcosca/fatfree#sample-apache-configuration), so that it's always the root of your domain.
+Static method calling convention has been deprecated. It will be dropped in the next major version.
+
+## Can I run F3 in a sub-directory?
+
+Well, best practice is to run F3 on your own [virtual host](https://github.com/bcosca/fatfree#sample-apache-configuration), so that it's always the root of your domain.
 But in some cases, when working on a server, where F3 is not located in the web root, i.e. on shared webhosting services, where you possibly don't have the choice to setup vhosts or for testing purpose, you might need some extra workarounds.
 
 Let's say F3 runs in _mydomain.com/myapp/_. Maybe you think you need to update your .htaccess file now and add a `RewriteBase /myapp`, but as long as the _.htaccess_ file is also located where the index.php is, you don't need to add it, because the server will take the current path as Base by default.
