@@ -10,10 +10,6 @@
 
 Static method calling convention has been deprecated. It will be dropped in the next major version.
 
-## Should I use the static calling convention (F3::xxx) or call an instance of F3 (like $f3->xxx)?
-
-Static method calling convention has been deprecated. It will be dropped in the next major version.
-
 ## Can I run F3 in a sub-directory?
 
 Well, best practice is to run F3 on your own [virtual host](https://github.com/bcosca/fatfree#sample-apache-configuration), so that it's always the root of your domain.
