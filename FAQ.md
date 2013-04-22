@@ -1,6 +1,6 @@
 ## Where can I get more help?
 
-* Download the CMS sample https://github.com/bcosca/fatfree/blob/archive/f3-3.0.1.cms.demo.zip
+* Download the CMS sample https://github.com/bcosca/fatfree/blob/archive/f3-3.0.6.cms.demo.zip
 * Looking for more usage examples? Take a look at the [Framework Unit Tests](https://github.com/bcosca/fatfree/tree/dev/app). There you'll find lots of code samples of the built-in features.
 * Join us at #fatfree on freenode IRC network. [Use Webchat now!](http://webchat.freenode.net/?channels=fatfree)
 * We have an active community in Google Groups [f3-framework](https://groups.google.com/forum/#!forum/f3-framework)
