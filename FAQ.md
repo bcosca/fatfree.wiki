@@ -1,7 +1,5 @@
 ## Where can I get more help?
 
-<iframe width="420" height="315" src="//www.youtube.com/embed/9rqqm8mN6iY" frameborder="0" allowfullscreen></iframe>
-
 * Download the CMS sample https://github.com/bcosca/fatfree/blob/archive/f3-3.0.6.cms.demo.zip
 * Looking for more usage examples? Take a look at the [Framework Unit Tests](https://github.com/bcosca/fatfree/tree/dev/app). There you'll find lots of code samples of the built-in features.
 * Join us at #fatfree on freenode IRC network. [Use Webchat now!](http://webchat.freenode.net/?channels=fatfree)
