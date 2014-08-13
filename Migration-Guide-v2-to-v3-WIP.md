@@ -168,7 +168,9 @@ echo Template::serve('template.htm');
 ```
 **IMPORTANT:** In V2, templates do not raise errors on undefined variables (they are silently replaced by an empty string).
 
-**NB**: In V2, in order to access an array with a variable key, we use the syntax `{{$_data[$_i]}}`.
+**ARRAYS**: In V2, in order to access an array with a variable key, we use the syntax `{{$_data[$_i]}}`.
+
+**DIRECTIVES**: In V2, available template directives are `<include>`, `<exclude>`, `<loop>`, `<repeat>` and `<check>` (optionally prefixed with `F3:`). The shorthand for `<exclude>foo</exclude>` is `{{*foo*}}`.
 
 ### V3:
 ```php
@@ -184,4 +186,6 @@ echo $tpl->render('template.htm');
 ```
 **IMPORTANT:** In V3, templates raise an error if a variable is undefined. If you wish to silent the error, prefix the variable with an extra **@**: `{{@@name}}` or `{{@$name}}`.
 
-**NB**: In V3, in order to access an array with a variable key, we use the syntax `{{@data[@i]}}` or `{{$data[$i]}}`.
+**ARRAYS**: In V3, in order to access an array with a variable key, we use the syntax `{{@data[@i]}}` or `{{$data[$i]}}`.
+
+**DIRECTIVES**: In V3, available template directives are `<include>`, `<exclude>`, `<loop>`, `<repeat>`, `<check>`, `<set>` and `<switch>`. The shorthand for `<exclude>foo</exclude>` is `{*foo*}` (notice the difference with V2). The syntax for directives existing in V2 is the same, except for `<loop>` (see doc for full usage).
