@@ -188,4 +188,4 @@ echo $tpl->render('template.htm');
 
 **ARRAYS**: In V3, in order to access an array with a variable key, we use the syntax `{{@data[@i]}}` or `{{$data[$i]}}`.
 
-**DIRECTIVES**: In V3, available template directives are `<include>`, `<exclude>`, `<loop>`, `<repeat>`, `<check>`, `<set>` and `<switch>`. The shorthand for `<exclude>foo</exclude>` is `{*foo*}` (notice the difference with V2). The syntax for directives existing in V2 is the same, except for `<loop>` (see doc for full usage).
+**DIRECTIVES**: In V3, available template directives are `<include>`, `<exclude>`, `<loop>`, `<repeat>`, `<check>`, `<set>` and `<switch>`. The shorthand for `<exclude>foo</exclude>` is `{*foo*}` (notice the difference with V2). The syntax for directives is generally the same as in V2, except for `<loop>` (see doc for full usage).
