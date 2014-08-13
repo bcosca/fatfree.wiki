@@ -24,8 +24,7 @@ This also applies for most of the plugins like Template, Web or Image plugin.
 
 ## Routing
 
-Basic routing:
-### V2:
+### Basic routing V2:
 ```php
 F3::route('GET /@slug', function () {
 	echo F3::get('ROOT');
@@ -33,7 +32,7 @@ F3::route('GET /@slug', function () {
 });
 ```
 
-### V3:
+### Basic routing V3:
 ```php
 F3::route('GET /@slug', function ($f3,$params) {
 	echo $f3->get('ROOT');
@@ -41,20 +40,19 @@ F3::route('GET /@slug', function ($f3,$params) {
 });
 ```
 
-Chained functions in routing:
-### V2:
+### Chained functions V2:
 ```php
 F3::route('GET /', 'auth; page; view');
 ```
 These aren't going to work in V3 anymore. F3 aims to be more OOP now, so create a lamba function to chain your function calls again, or use the new route events:
 
-### V3:
+### Chained functions V3:
 ```php
-F3::route('GET /', function($f3){
+$f3->route('GET /', function($f3){
   $f3->chain('auth; page; view');
 });
 // or:
-F3::route('GET /', 'Page->render');
+$f3->route('GET /', 'Page->render');
 
 class Page {
   function beforeroute($f3){ 
