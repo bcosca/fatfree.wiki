@@ -100,7 +100,7 @@ echo Template::serve('template.htm');
 ```
 **IMPORTANT:** In V2, templates do not raise errors on undefined variables (they are silently replaced by an empty string).
 
-**NB**: In V2, in order to access array with a variable key, we use the syntax `{{$_data[$_i]}}`.
+**NB**: In V2, in order to access an array with a variable key, we use the syntax `{{$_data[$_i]}}`.
 
 ### V3:
 ```php
@@ -114,6 +114,6 @@ echo $tpl->render('template.htm');
 //template.htm (PHP syntax)
 <p>Hello, {{$name}}! Array notation: {{$data['foo']}}</p>
 ```
-**IMPORTANT:** In V3, templates raise an error if a variable is undefined. If you wish to silent the error, prefix the variable with an extra `@`: {{@@name}} or {{@$name}}.
+**IMPORTANT:** In V3, templates raise an error if a variable is undefined. If you wish to silent the error, prefix the variable with an extra **@**: `{{@@name}}` or `{{@$name}}`.
 
-**NB**: In V3, in order to access array with a variable key, we use the syntax `{{@data[@i]}}` or `{{$data[$i]}}`.
+**NB**: In V3, in order to access an array with a variable key, we use the syntax `{{@data[@i]}}` or `{{$data[$i]}}`.
