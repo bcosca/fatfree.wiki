@@ -1,5 +1,75 @@
 a work in progress of a community created migration guide from v2 to v3
 
+# General Changes
+
+## Base
+
+### V2:
+
+In V2 you always do static call to the framework base:
+
+```php
+F3::set('foo','bar');
+```
+
+### V3:
+
+In V3 you still can do that, but the new recommended way is to fetch the instance instead:
+
+```php
+$f3 = \Base::instance();
+$f3->set('foo','bar');
+```
+This also applies for most of the plugins like Template, Web or Image plugin.
+
+## Routing
+
+Basic routing:
+### V2:
+```php
+F3::route('GET /@slug', function () {
+	echo F3::get('ROOT');
+	echo F3::get('PARAMS.slug');
+});
+```
+
+### V3:
+```php
+F3::route('GET /@slug', function ($f3,$params) {
+	echo $f3->get('ROOT');
+	echo $params['slug'];
+});
+```
+
+Chained functions in routing:
+### V2:
+```php
+F3::route('GET /', 'auth; page; view');
+```
+These aren't going to work in V3 anymore. F3 aims to be more OOP now, so create a lamba function to chain your function calls again, or use the new route events:
+
+### V3:
+```php
+F3::route('GET /', function($f3){
+  $f3->chain('auth; page; view');
+});
+// or:
+F3::route('GET /', 'Page->render');
+
+class Page {
+  function beforeroute($f3){ 
+    // do auth
+  }
+  function render($f3) {
+    // build page content
+  }
+  function afterroute($f3) {
+    // render and echo the view
+  }
+}
+
+```
+
 # Database Engine Changes 
 
 ## MySQL
