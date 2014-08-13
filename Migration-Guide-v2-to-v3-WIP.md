@@ -4,20 +4,25 @@ a work in progress of a community created migration guide from v2 to v3
 
 ## MySQL
 ### V2:
-    F3::set('DB',
+```php
+F3::set('DB',
     new DB(
         'mysql:host=localhost;port=3306;dbname=mysqldb',
         'admin',
         'p455w0rD'
-        )
-    );
+    )
+);
+```
 
-### V3: 
-    $db=new DB\SQL(
-        'mysql:host=localhost;port=3306;dbname=mysqldb',
-        'admin',
-        'p455w0rD'
-     ); 
+### V3:
+```php
+$db=new DB\SQL(
+    'mysql:host=localhost;port=3306;dbname=mysqldb',
+    'admin',
+    'p455w0rD'
+); 
+```
+
 **NEEDS PEER REVIEW:**
 typically you would create the $db object once in your app's controller, and then it becomes a protected  php var. Then in your app's class method called by your route, you access the $db var through the app class extended from the controller class. See the app folder in the CMS demo example code download https://github.com/bcosca/fatfree/blob/archive/f3-3.0.1.cms.demo.zip
 
@@ -27,11 +32,20 @@ V2 used a concept named Axons. in V3, Axons have been dropped and renamed the Da
 ## Data Mapper Object
 
 ### V2:
-    $user=new Axon('users');
-    $user->load('userID="tarzan"');
+```php
+$user=new Axon('users');
+$user->load('userID="tarzan"');
+//parameterized query:
+$user->load(array('userID=:user',array(':user'=>'tarzan')));
+```
 
 ### V3:
-    $user=new DB\SQL\Mapper($db,'users'); 
-        // $db is your db engine connection object, 'users' is your table name
-    $user->load(array('userID=?','tarzan'));
-        // load a record where field 'userID' = 'tarzan'
+```php
+$user=new DB\SQL\Mapper($db,'users'); 
+    // $db is your db engine connection object, 'users' is your table name
+$user->load('userID="tarzan"');
+//parameterized query (named placeholders):
+$user->load(array('userID=:user',array(':user'=>'tarzan')));
+//parameterized query (positional placeholders):
+$user->load(array('userID=? AND password=?','tarzan','ch1mp'));
+```
