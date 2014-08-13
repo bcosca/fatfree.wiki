@@ -96,7 +96,7 @@ F3::set('name','world');
 F3::set('data',array('foo'=>'bar'));
 echo Template::serve('template.htm');
 //template.htm
-<p>Hello, {{@name}}! Here's an array: {{@data.foo}}</p>
+<p>Hello, {{@name}}! Array notation: {{@data.foo}}</p>
 ```
 **IMPORTANT:** In V2, templates do not raise errors on undefined variables (they are silently replaced by an empty string).
 NB: In V2, in order to access array with a variable key, we use the syntax `{{$_data[$_i]}}`.
@@ -109,9 +109,9 @@ $f3->set('data',array('foo'=>'bar'));
 $tpl=Template::instance();
 echo $tpl->render('template.htm');
 //template.htm (F3 syntax)
-<p>Hello, {{@name}}! Here's an array: {{@data.foo}}</p>
+<p>Hello, {{@name}}! Array notation: {{@data.foo}}</p>
 //template.htm (PHP syntax)
-<p>Hello, {{$name}}! Here's an array: {{$data['foo']}}</p>
+<p>Hello, {{$name}}! Array notation: {{$data['foo']}}</p>
 ```
 **IMPORTANT:** In V3, templates raise an error if a variable is undefined. If you wish to silent the error, prefix the variable with an extra `@`: {{@@name}} or {{@$name}}.
 NB: In V3, in order to access array with a variable key, we use the syntax `{{@data[@i]}}` or `{{$data[$i]}}`.
